@@ -9,7 +9,7 @@ window.COMPANY = {
   orgnr:   "938 774 188",     // organisation number
   address: "Ekornrudvegen 30, 2052 Jessheim",     // street address, postcode and city
   phone:   "+47 409 66 449",
-  email:   "vabon.ecom.srl@gmail.com",
+  email:   "hei@sidevev.no",
   brand:   "Sidevev"        // service / brand name
 };
 
@@ -30,7 +30,7 @@ window.COMPANY = {
 (function () {
   var c = window.COMPANY || {}, ok = function (v) { return v && String(v).charAt(0) !== '['; };
   var ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: ok(c.name) ? c.name : (c.brand || 'Sidevev'), alternateName: c.brand || 'Sidevev',
-    description: 'Norsk webstudio som designer, bygger og følger opp nettsider for norske bedrifter.', url: location.origin + location.pathname.replace(/[^/]*$/, ''),
+    description: 'Norsk webstudio som designer, bygger og følger opp nettsider for norske bedrifter.', url: 'https://sidevev.no/',
     areaServed: { '@type': 'Country', name: 'Norge' }, knowsLanguage: ['nb', 'en'], priceRange: '20000-90000+ NOK' };
   if (ok(c.phone)) ld.telephone = c.phone;
   if (ok(c.email)) ld.email = c.email;

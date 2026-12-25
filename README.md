@@ -1,4 +1,4 @@
-# Sidevev – v4 (preview)
+# Sidevev – v4 (live på https://sidevev.no)
 
 Dark glass design: translucent dark panels over a warm dusk-lit design-studio photo (self-generated image, no third-party photos). Same content, prices, NO/EN switch, floating links and logo loader as sidevev-premium v3.5b.
 
@@ -7,4 +7,5 @@ Dark glass design: translucent dark panels over a warm dusk-lit design-studio ph
 - GSAP + ScrollTrigger + SplitText and Lenis in `vendor/`.
 - Company details: edit `company.js`. Prices: `SIDEV_PRICES` block.
 - Bump cache-busting with `./stamp.sh`.
-- Preview only: noindex (meta robots + robots.txt). All businesses shown are fictional design examples.
+- Live on https://sidevev.no (custom domain via CNAME file). Indexable: robots.txt allows crawling and points to sitemap.xml. All businesses shown are fictional design examples.
+- Contact form sends to hei@sidevev.no via FormSubmit (https://formsubmit.co/ajax/hei@sidevev.no).

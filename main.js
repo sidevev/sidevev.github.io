@@ -112,21 +112,73 @@
     if (lenis) { open ? lenis.stop() : lenis.start(); }
   }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['open'] });
 
-  /* contact form: stored only in this browser; honeypot drops silently */
+  /* contact form: sent to hei@sidevev.no via FormSubmit (AJAX); local backup in this browser; honeypot drops silently */
+  var ENDPOINT = 'https://formsubmit.co/ajax/hei@sidevev.no';
   function showForm() { form.querySelector('.form-body').hidden = false; form.querySelector('.thanks').hidden = true; }
+  function txt(key, fallback) {
+    var en = document.documentElement.lang === 'en';
+    var d = { f_sending: en ? 'Sending…' : 'Sender…',
+      f_sendfail: en ? 'Sorry, we could not send your enquiry right now. Please try again, or email us at hei@sidevev.no or call +47 409 66 449.'
+                     : 'Beklager, vi fikk ikke sendt forespørselen nå. Prøv igjen, eller send e-post til hei@sidevev.no eller ring +47 409 66 449.',
+      f_send3: en ? 'Send enquiry' : 'Send forespørselen' };
+    return d[key] || fallback;
+  }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var err = document.getElementById('form-error');
+    var status = document.getElementById('form-status');
+    var btn = form.querySelector('button[type=submit]'), btnLabel = btn.querySelector('span');
+    if (btn.disabled) return;
     var data = Object.fromEntries(new FormData(form).entries());
-    var bot = String(data.website || '').trim() !== ''; delete data.website;
+    var bot = String(data.website || '').trim() !== '' || String(data._honey || '').trim() !== '';
+    delete data.website; delete data._honey;
     var thanks = function () { form.reset(); form.querySelector('.form-body').hidden = true; var t = form.querySelector('.thanks'); t.hidden = false; t.focus({ preventScroll: true }); };
     if (bot) { thanks(); return; }
     var ok = true;
     form.querySelectorAll('[required]').forEach(function (f) { var bad = !String(f.value).trim() || (f.type === 'email' && !/.+@.+\..+/.test(f.value)); f.setAttribute('aria-invalid', String(bad)); if (bad) ok = false; });
+    err.removeAttribute('data-i18n'); err.setAttribute('data-i18n', 'f_error');
     if (!ok) { err.hidden = false; return; }
     err.hidden = true;
     try { var list = JSON.parse(localStorage.getItem('sidevev-intake') || '[]'); data.at = new Date().toISOString(); list.push(data); localStorage.setItem('sidevev-intake', JSON.stringify(list)); } catch (_) {}
-    thanks();
+
+    var payload = {
+      Navn: data.name || '',
+      Bedrift: data.business || '',
+      Bransje: data.category || '',
+      Pakke: data.package || 'Ikke sikker ennå',
+      Beskrivelse: data.idea || '',
+      'E-post': data.email || '',
+      Telefon: data.phone || '',
+      _subject: 'Ny henvendelse fra sidevev.no' + (data.business ? ' – ' + data.business : ''),
+      _template: 'table',
+      _captcha: 'false',
+      _honey: '',
+      _replyto: data.email || ''
+    };
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
+    btnLabel.removeAttribute('data-i18n'); btnLabel.textContent = txt('f_sending');
+    if (status) { status.hidden = false; status.textContent = txt('f_sending'); }
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        var s = res.j && res.j.success;
+        if (!res.ok || !(s === true || s === 'true')) throw new Error((res.j && res.j.message) || 'send failed');
+        if (status) { status.hidden = true; status.textContent = ''; }
+        thanks();
+      })
+      .catch(function () {
+        err.removeAttribute('data-i18n');
+        err.textContent = txt('f_sendfail');
+        err.hidden = false;
+        if (status) { status.hidden = true; status.textContent = ''; }
+      })
+      .then(function () {
+        clearTimeout(timer);
+        btn.disabled = false; btn.removeAttribute('aria-busy');
+        btnLabel.setAttribute('data-i18n', 'f_send3'); btnLabel.textContent = txt('f_send3');
+      });
   });
   document.getElementById('again').addEventListener('click', function () { showForm(); form.elements.name.focus(); });
 
