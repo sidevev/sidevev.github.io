@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="nb" data-title-nb="Takk for forespørselen – Sidevev" data-title-en="Thank you – Sidevev" data-desc-nb="Vi har mottatt forespørselen din og kontakter deg snart." data-desc-en="We have received your enquiry and will be in touch soon.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://sidevev.no/takk.html">
+<title>Takk for forespørselen – Sidevev</title>
+<meta name="description" content="Vi har mottatt forespørselen din og kontakter deg snart.">
+<meta name="theme-color" content="#ffffff">
+<link rel="shortcut icon" href="/favicon.ico?v=202612252328">
+<link rel="icon" href="/favicon.ico?v=202612252328" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=202612252328" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32x32.png?v=202612252328" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-48x48.png?v=202612252328" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=202612252328" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest?v=202612252328">
+<script src="consent.js?v=202612252328"></script>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=202612252328">
+<link rel="stylesheet" href="legal.css?v=202612252328">
+<link rel="stylesheet" href="glass.css?v=202612252328">
+</head>
+<body class="legal-page">
+<div class="bgx" aria-hidden="true"><canvas id="digital-bg" class="bgx-canvas"></canvas><span class="bgx-vignette"></span></div>
+<header class="nav on-dark">
+  <a class="logo" href="index.html" aria-label="Sidevev – forside" data-aria-nb="Sidevev – forside" data-aria-en="Sidevev home"><span class="logo-mark" aria-hidden="true"></span>Sidevev</a>
+  <nav class="hdr-nav" aria-label="Seksjoner" data-aria-nb="Seksjoner" data-aria-en="Sections"><a class="nav-pill n-services" href="index.html#services"><span lang="nb" data-only="nb">Tjenester</span><span lang="en" data-only="en" hidden>Services</span></a><a class="nav-pill n-work" href="index.html#work"><span lang="nb" data-only="nb">Eksempler</span><span lang="en" data-only="en" hidden>Examples</span></a><a class="nav-pill n-process" href="index.html#process"><span lang="nb" data-only="nb">Prosess</span><span lang="en" data-only="en" hidden>Process</span></a><a class="nav-pill n-pricing" href="index.html#pricing"><span lang="nb" data-only="nb">Priser</span><span lang="en" data-only="en" hidden>Pricing</span></a><a class="nav-pill n-contact" href="index.html#contact"><span lang="nb" data-only="nb">Kontakt</span><span lang="en" data-only="en" hidden>Contact</span></a></nav>
+  <div class="lang-switch" role="group" aria-label="Velg språk" data-aria-nb="Velg språk" data-aria-en="Choose language"><button type="button" data-lang="nb" aria-pressed="true" lang="nb" aria-label="Norsk">NO</button><span class="lang-sep" aria-hidden="true">/</span><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">EN</button></div>
+</header>
+<div class="legal-top" aria-hidden="true"></div>
+<main class="legal">
+  <article class="legal-doc" data-doc="nb" lang="nb">
+    <h1>Takk for forespørselen!</h1>
+    <p>Vi har mottatt meldingen din og tar kontakt innen én virkedag med et uforpliktende forslag og prisoverslag.</p>
+    <p>Haster det? Ring oss direkte på <a data-company-link="phone"><span data-company="phone">+47 409 66 449</span></a> eller send e-post til <a data-company-link="email"><span data-company="email">hei@sidevev.no</span></a>.</p>
+    <p style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap">
+      <a class="btn" href="index.html">Tilbake til forsiden</a>
+      <a class="btn btn-line" href="gratis-sjekkliste.html">Les gratis sjekkliste</a>
+    </p>
+  </article>
+  <article class="legal-doc" data-doc="en" lang="en" hidden>
+    <h1>Thank you for your enquiry!</h1>
+    <p>We have received your message and will get back to you within one business day with a free, no-obligation proposal.</p>
+    <p>Need a faster answer? Call us directly at <a data-company-link="phone"><span data-company="phone">+47 409 66 449</span></a> or email <a data-company-link="email"><span data-company="email">hei@sidevev.no</span></a>.</p>
+    <p style="margin-top:2rem;display:flex;gap:.75rem;flex-wrap:wrap">
+      <a class="btn" href="index.html">Back to homepage</a>
+      <a class="btn btn-line" href="gratis-sjekkliste.html">Read the free checklist</a>
+    </p>
+  </article>
+</main>
+<script src="company.js?v=202612252245"></script>
+<script>
+(function(){
+  /* Same language choice as the main page (localStorage 'sidevev-lang'); Norwegian by default. */
+  var KEY='sidevev-lang';
+  var btns=document.querySelectorAll('.lang-switch button');
+  function set(l, save){
+    document.querySelectorAll('[data-doc]').forEach(function(d){d.hidden = d.getAttribute('data-doc')!==l;});
+    btns.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.lang===l));});
+    document.documentElement.lang = l; document.title = document.documentElement.getAttribute('data-title-'+l); var md=document.querySelector('meta[name=description]'); if(md) md.setAttribute('content', document.documentElement.getAttribute('data-desc-'+l));
+    document.querySelectorAll('[data-only]').forEach(function(e){e.hidden = e.getAttribute('data-only')!==l;});
+    document.querySelectorAll('[data-aria-'+l+']').forEach(function(e){e.setAttribute('aria-label', e.getAttribute('data-aria-'+l));});
+    if(save){ try{localStorage.setItem(KEY,l);}catch(e){} }
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang, true);});});
+  var stored='nb'; try{ if(localStorage.getItem(KEY)==='en') stored='en'; }catch(e){}
+  var h=(location.hash||'').slice(1);
+  set((h==='en'||h==='nb')?h:stored, false);
+})();
+</script>
+<script src="v4.js?v=202612252245" defer></script>
+</body>
+</html>

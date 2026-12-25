@@ -168,6 +168,7 @@
         if (status) { status.hidden = true; status.textContent = ''; }
         thanks();
         document.dispatchEvent(new CustomEvent('sidevev:conversion', { detail: { type: 'intake' } }));
+        setTimeout(function () { window.location.href = 'takk.html'; }, 350);
       })
       .catch(function () {
         err.removeAttribute('data-i18n');
