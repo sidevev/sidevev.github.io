@@ -49,3 +49,8 @@
 @media (max-width:374px){.legal-page .legal-doc h1{font-size:clamp(30px,9.2vw,36px);overflow-wrap:anywhere;hyphens:auto}}
 /* v3.3 legal logo mark = same as main logo */
 .legal-page .logo-mark::after{content:"";position:absolute;right:-3px;bottom:-3px;width:7px;height:7px;border-radius:2px;background:var(--acc)}
+
+/* cookie tables: allow wrapping on small screens */
+.legal-doc table{table-layout:auto}
+.legal-doc td,.legal-doc th{overflow-wrap:anywhere}
+@media (max-width:560px){.legal-doc table{font-size:13.5px}.legal-doc td,.legal-doc th{padding:8px 5px}}

@@ -167,6 +167,7 @@
         if (!res.ok || !(s === true || s === 'true')) throw new Error((res.j && res.j.message) || 'send failed');
         if (status) { status.hidden = true; status.textContent = ''; }
         thanks();
+        document.dispatchEvent(new CustomEvent('sidevev:conversion', { detail: { type: 'intake' } }));
       })
       .catch(function () {
         err.removeAttribute('data-i18n');

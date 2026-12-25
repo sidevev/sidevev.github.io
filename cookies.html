@@ -1,24 +1,25 @@
 <!doctype html>
-<html lang="nb" data-title-nb="Informasjonskapsler – Sidevev" data-title-en="Cookies – Sidevev" data-desc-nb="Hvilke informasjonskapsler og lokal lagring Sidevev bruker." data-desc-en="Which cookies and local storage Sidevev uses.">
+<html lang="nb" data-title-nb="Informasjonskapsler – Sidevev" data-title-en="Cookies – Sidevev" data-desc-nb="Slik bruker Sidevev informasjonskapsler, lokal lagring og samtykke (Google Consent Mode v2)." data-desc-en="Which cookies and local storage Sidevev uses.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sidevev.no/cookies.html">
 <title>Informasjonskapsler – Sidevev</title>
-<meta name="description" content="Hvilke informasjonskapsler og lokal lagring Sidevev bruker.">
+<meta name="description" content="Slik bruker Sidevev informasjonskapsler, lokal lagring og samtykke (Google Consent Mode v2).">
 <meta name="theme-color" content="#ffffff">
-<link rel="shortcut icon" href="/favicon.ico?v=202612252225">
-<link rel="icon" href="/favicon.ico?v=202612252225" sizes="48x48">
-<link rel="icon" href="/favicon.svg?v=202612252225" type="image/svg+xml">
-<link rel="icon" href="/assets/favicon-32x32.png?v=202612252225" type="image/png" sizes="32x32">
-<link rel="icon" href="/assets/favicon-48x48.png?v=202612252225" type="image/png" sizes="48x48">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=202612252225" sizes="180x180">
-<link rel="manifest" href="/site.webmanifest?v=202612252225">
+<link rel="shortcut icon" href="/favicon.ico?v=202612252245">
+<link rel="icon" href="/favicon.ico?v=202612252245" sizes="48x48">
+<link rel="icon" href="/favicon.svg?v=202612252245" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32x32.png?v=202612252245" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/favicon-48x48.png?v=202612252245" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=202612252245" sizes="180x180">
+<link rel="manifest" href="/site.webmanifest?v=202612252245">
+<script src="consent.js?v=202612252245"></script>
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=202612252225">
-<link rel="stylesheet" href="legal.css?v=202612252225">
-<link rel="stylesheet" href="glass.css?v=202612252225">
+<link rel="stylesheet" href="styles.css?v=202612252245">
+<link rel="stylesheet" href="legal.css?v=202612252245">
+<link rel="stylesheet" href="glass.css?v=202612252245">
 </head>
 <body class="legal-page">
 <div class="bgx" aria-hidden="true"><canvas id="digital-bg" class="bgx-canvas"></canvas><span class="bgx-vignette"></span></div>
@@ -33,12 +34,25 @@
     <h1>Informasjonskapsler (cookies)</h1>
     <p class="updated">Sist oppdatert: 25. desember 2026</p>
 
-    <h2>1. Bruker vi informasjonskapsler?</h2>
-    <p><strong>Denne nettsiden setter ingen informasjonskapsler (cookies).</strong> Vi bruker heller ikke analyseverktøy, sporingspiksler eller reklame, og vi laster ikke inn skript fra tredjeparter.</p>
-    <h2>2. Lokal lagring i nettleseren</h2>
-    <p>Hvis du sender inn skjemaet «Start prosjektet ditt», lagres en kopi av det du har skrevet lokalt i nettleseren din (localStorage). Opplysningene sendes samtidig til oss på hei@sidevev.no via skjematjenesten FormSubmit, slik at vi kan svare på henvendelsen (se personvernerklæringen). Den lokale kopien brukes ikke til sporing. Du kan slette dem ved å tømme nettleserdata for denne nettsiden.</p>
-    <h2>3. Hvorfor viser vi ikke et samtykkebanner?</h2>
-    <p>Etter ekomloven § 3-15 kreves samtykke for å lagre eller lese opplysninger på brukerens utstyr, men ikke for lagring som er strengt nødvendig for å levere en tjeneste brukeren selv har bedt om. Siden vi ikke bruker cookies eller sporing, og den lokale lagringen bare skjer når du selv sender skjemaet, viser vi ikke noe samtykkebanner.</p>
+    <h2>1. Samtykke og informasjonskapsler</h2>
+    <p>Når du besøker nettsiden første gang, viser vi et samtykkebanner. Der kan du velge <strong>Godta alle</strong>, <strong>Kun nødvendige</strong> eller <strong>Innstillinger</strong>, der du selv velger statistikk og markedsføring. Det er like enkelt å avslå som å godta. Valget ditt lagres i nettleseren din, og du kan endre eller trekke det tilbake når som helst via lenken <button type="button" data-consent-open style="background:none;border:0;padding:0;font:inherit;color:var(--acc);cursor:pointer;text-decoration:underline">Cookie-innstillinger</button> nederst på siden.</p>
+    <p>Etter ekomloven § 3-15 kreves samtykke for å lagre eller lese opplysninger på brukerens utstyr, bortsett fra lagring som er strengt nødvendig for å levere en tjeneste brukeren selv har bedt om.</p>
+    <h2>2. Nødvendig lokal lagring</h2>
+    <p>Vi setter ingen nødvendige informasjonskapsler, men lagrer noen opplysninger lokalt i nettleseren din (localStorage):</p>
+    <table><thead><tr><th>Navn</th><th>Formål</th><th>Lagringstid</th></tr></thead><tbody>
+      <tr><td>sidevev-lang</td><td>Husker om du har valgt norsk eller engelsk.</td><td>Til du sletter nettleserdata</td></tr>
+      <tr><td>sidevev_consent_v1</td><td>Husker samtykkevalget ditt.</td><td>Til du sletter nettleserdata eller endrer valget</td></tr>
+      <tr><td>sidevev-intake</td><td>Lokal kopi av kontaktskjemaet du selv sender.</td><td>Til du sletter nettleserdata</td></tr>
+      <tr><td>sidevev-leadmagnet</td><td>Lokal kopi av e-postadressen du oppga for å få sjekklisten.</td><td>Til du sletter nettleserdata</td></tr>
+    </tbody></table>
+    <p>Opplysningene fra skjemaene sendes samtidig til oss på hei@sidevev.no via skjematjenesten FormSubmit, slik at vi kan svare deg (se <a href="personvern.html">personvernerklæringen</a>).</p>
+    <h2>3. Statistikk og markedsføring (Google)</h2>
+    <p>Nettsiden er klargjort for Google Analytics og Google Ads, men disse verktøyene lastes bare inn dersom de er aktivert. Når de er aktivert, bruker vi <strong>Google Consent Mode v2</strong>. Før du har tatt et valg, og hvis du velger «Kun nødvendige», er lagring for annonser og statistikk avslått (ad_storage, analytics_storage, ad_user_data og ad_personalization står som «denied»). Google kan da bare motta anonyme signaler uten informasjonskapsler. Hvis du godtar, oppdateres samtykket, og Google kan bruke informasjonskapsler for å måle besøk og om annonsene våre gir henvendelser.</p>
+    <table><thead><tr><th>Kategori</th><th>Leverandør</th><th>Formål</th></tr></thead><tbody>
+      <tr><td>Statistikk</td><td>Google Analytics (Google Ireland Ltd.)</td><td>Forstå hvordan nettsiden brukes, for eksempel hvilke sider som besøkes.</td></tr>
+      <tr><td>Markedsføring</td><td>Google Ads (Google Ireland Ltd.)</td><td>Måle om annonser fører til henvendelser, og måle effekten av annonseringen.</td></tr>
+    </tbody></table>
+    <p>Google kan behandle opplysninger utenfor EU/EØS. Google er sertifisert under EU–US Data Privacy Framework. Les mer i <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Googles personvernerklæring</a>.</p>
     <h2>4. Hosting</h2>
     <p>Hostingleverandøren (GitHub Pages) kan behandle tekniske opplysninger, som IP-adresse, når siden lastes. Se <a href="personvern.html">personvernerklæringen</a>.</p>
     <h2>5. Kontakt</h2>
@@ -48,20 +62,33 @@
     <h1>Cookies</h1>
     <p class="updated">Last updated: 25 December 2026</p>
 
-    <h2>1. Do we use cookies?</h2>
-    <p><strong>This website does not set any cookies.</strong> We also do not use analytics tools, tracking pixels or advertising, and we do not load third-party scripts.</p>
-    <h2>2. Local storage in your browser</h2>
-    <p>If you submit the “Start your project” form, a copy of what you entered is stored locally in your browser (localStorage). The information is also sent to us at hei@sidevev.no through the form service FormSubmit so that we can answer your enquiry (see the privacy policy). The local copy is not used for tracking. You can delete it by clearing browser data for this website.</p>
-    <h2>3. Why is there no consent banner?</h2>
-    <p>Under the Electronic Communications Act (ekomloven) section 3-15, consent is required to store or read information on the user’s device, except for storage that is strictly necessary to provide a service the user has explicitly requested. Since we use no cookies or tracking, and local storage only happens when you submit the form yourself, we do not show a consent banner.</p>
+    <h2>1. Consent and cookies</h2>
+    <p>The first time you visit the website, we show a consent banner. There you can choose <strong>Accept all</strong>, <strong>Only necessary</strong> or <strong>Settings</strong>, where you choose statistics and marketing yourself. Refusing is as easy as accepting. Your choice is stored in your browser, and you can change or withdraw it at any time via the <button type="button" data-consent-open style="background:none;border:0;padding:0;font:inherit;color:var(--acc);cursor:pointer;text-decoration:underline">Cookie settings</button> link at the bottom of the page.</p>
+    <p>Under the Electronic Communications Act (ekomloven) section 3-15, consent is required to store or read information on the user’s device, except for storage that is strictly necessary to provide a service the user has explicitly requested.</p>
+    <h2>2. Necessary local storage</h2>
+    <p>We do not set any necessary cookies, but we store some information locally in your browser (localStorage):</p>
+    <table><thead><tr><th>Name</th><th>Purpose</th><th>Retention</th></tr></thead><tbody>
+      <tr><td>sidevev-lang</td><td>Remembers whether you chose Norwegian or English.</td><td>Until you clear browser data</td></tr>
+      <tr><td>sidevev_consent_v1</td><td>Remembers your consent choice.</td><td>Until you clear browser data or change your choice</td></tr>
+      <tr><td>sidevev-intake</td><td>Local copy of the contact form you submit yourself.</td><td>Until you clear browser data</td></tr>
+      <tr><td>sidevev-leadmagnet</td><td>Local copy of the email address you entered to get the checklist.</td><td>Until you clear browser data</td></tr>
+    </tbody></table>
+    <p>The form information is also sent to us at hei@sidevev.no through the form service FormSubmit so that we can answer you (see the <a href="personvern.html">privacy policy</a>).</p>
+    <h2>3. Statistics and marketing (Google)</h2>
+    <p>The website is prepared for Google Analytics and Google Ads, but these tools only load if they are activated. When they are activated, we use <strong>Google Consent Mode v2</strong>. Before you make a choice, and if you choose “Only necessary”, storage for ads and statistics is turned off (ad_storage, analytics_storage, ad_user_data and ad_personalization are set to “denied”). Google can then only receive anonymous signals without cookies. If you accept, consent is updated and Google may use cookies to measure visits and whether our ads lead to enquiries.</p>
+    <table><thead><tr><th>Category</th><th>Provider</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td>Statistics</td><td>Google Analytics (Google Ireland Ltd.)</td><td>Understand how the website is used, for example which pages are visited.</td></tr>
+      <tr><td>Marketing</td><td>Google Ads (Google Ireland Ltd.)</td><td>Measure whether ads lead to enquiries, and measure advertising performance.</td></tr>
+    </tbody></table>
+    <p>Google may process data outside the EU/EEA. Google is certified under the EU–US Data Privacy Framework. Read more in <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google’s privacy policy</a>.</p>
     <h2>4. Hosting</h2>
     <p>The hosting provider (GitHub Pages) may process technical data, such as IP addresses, when the page loads. See the <a href="personvern.html">privacy policy</a>.</p>
     <h2>5. Contact</h2>
     <ul class="co"><li>Controller: <span data-company="name">[Firmanavn]</span></li><li>Org. no.: <span data-company="orgnr">[Org.nr.]</span></li><li>Address: <span data-company="address">[Adresse]</span></li><li>Phone: <a data-company-link="phone"><span data-company="phone">[Telefon]</span></a></li><li>Email: <a data-company-link="email"><span data-company="email">[E-post]</span></a></li></ul>
   </article>
-  <nav class="legal-nav" aria-label="Juridisk informasjon" data-aria-nb="Juridisk informasjon" data-aria-en="Legal"><a href="index.html">← Sidevev</a><a href="personvern.html"><span lang="nb" data-only="nb">Personvern</span><span lang="en" data-only="en">Privacy</span></a><a href="vilkar.html"><span lang="nb" data-only="nb">Salgsvilkår</span><span lang="en" data-only="en">Terms</span></a><a href="cookies.html"><span lang="nb" data-only="nb">Informasjonskapsler</span><span lang="en" data-only="en">Cookies</span></a></nav>
+  <nav class="legal-nav" aria-label="Juridisk informasjon" data-aria-nb="Juridisk informasjon" data-aria-en="Legal"><a href="index.html">← Sidevev</a><a href="personvern.html"><span lang="nb" data-only="nb">Personvern</span><span lang="en" data-only="en">Privacy</span></a><a href="vilkar.html"><span lang="nb" data-only="nb">Salgsvilkår</span><span lang="en" data-only="en">Terms</span></a><a href="cookies.html"><span lang="nb" data-only="nb">Informasjonskapsler</span><span lang="en" data-only="en">Cookies</span></a><a href="#" data-consent-open><span lang="nb" data-only="nb">Cookie-innstillinger</span><span lang="en" data-only="en" hidden>Cookie settings</span></a></nav>
 </main>
-<script src="company.js?v=202612252225"></script>
+<script src="company.js?v=202612252245"></script>
 <script>
 (function(){
   /* Same language choice as the main page (localStorage 'sidevev-lang'); Norwegian by default. */
@@ -81,6 +108,6 @@
   set((h==='en'||h==='nb')?h:stored, false);
 })();
 </script>
-<script src="v4.js?v=202612252225" defer></script>
+<script src="v4.js?v=202612252245" defer></script>
 </body>
 </html>

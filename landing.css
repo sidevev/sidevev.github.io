@@ -1,0 +1,50 @@
+/* Sidevev – service landing pages + free checklist (same design system as the rest of the site) */
+.lp-hero{padding:clamp(20px,3vw,40px) 0 clamp(40px,6vw,80px)}
+.lp-hero .mono{color:var(--acc)}
+.lp-hero h1{font:500 clamp(38px,6.2vw,84px)/1.02 var(--sans);letter-spacing:-.045em;color:var(--ink);margin:14px 0 22px;max-width:18ch}
+.lp-lead{font-size:clamp(17px,1.5vw,21px);line-height:1.55;color:var(--ink2);max-width:60ch}
+.lp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.lp-cta .btn-line{border-color:var(--line2);color:var(--ink)}
+.lp-sec{padding:clamp(36px,5vw,72px) 0;border-top:1px solid var(--line)}
+.lp-sec h2{font:500 clamp(28px,3.6vw,48px)/1.08 var(--sans);letter-spacing:-.04em;color:var(--ink);margin-bottom:18px;max-width:24ch}
+.lp-sec h3{font:500 21px/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink);margin:0 0 8px}
+.lp-sec p{font-size:17px;line-height:1.65;color:var(--ink2);max-width:68ch;margin:10px 0}
+.lp-sec a{color:var(--acc)}
+.lp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.lp-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px}
+.lp-card p{font-size:15.5px;margin:0}
+.lp-card .mono{color:var(--mut);display:block;margin-bottom:12px}
+.lp-list{margin:14px 0 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:68ch}
+.lp-list li{position:relative;padding-left:30px;font-size:17px;line-height:1.55;color:var(--ink2)}
+.lp-list li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:8px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);filter:brightness(.55)}
+.lp-price{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+.lp-price th,.lp-price td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+.lp-price th{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.lp-price td:first-child{font-weight:500;color:var(--ink)}
+.lp-faq details{border-bottom:1px solid var(--line)}
+.lp-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0;font:500 19px/1.35 var(--sans);color:var(--ink);min-height:44px}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary::after{content:"+";font:400 26px/1 var(--sans);color:var(--acc);filter:brightness(.5)}
+.lp-faq details[open] summary::after{content:"–"}
+.lp-faq details p{padding-bottom:18px;margin:0}
+.lp-band{margin:clamp(30px,5vw,60px) 0 clamp(50px,7vw,90px);padding:clamp(28px,4.5vw,60px);border-radius:24px;background:var(--green,#14352c);color:#f3f1ec;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.lp-band h2{font:500 clamp(26px,3.4vw,44px)/1.08 var(--sans);letter-spacing:-.04em;color:#f6f1e6;max-width:22ch;margin:0 0 10px}
+.lp-band p{color:rgba(243,241,236,.8);max-width:52ch;margin:0}
+.lp-related{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.lp-related a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:999px;color:var(--ink);text-decoration:none}
+.lp-related a:hover{border-color:var(--ink)}
+.lp-foot{border-top:1px solid var(--line);padding:26px 0 40px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;color:var(--mut)}
+.lp-foot a,.lp-foot button{color:var(--ink2);background:none;border:0;padding:0;font:inherit;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;text-decoration:none}
+.lp-foot a:hover,.lp-foot button:hover{color:var(--acc)}
+.lp-crumb{font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--mut);margin-bottom:6px}
+.lp-crumb a{color:var(--mut)}
+@media (max-width:860px){.lp-grid{grid-template-columns:1fr}}
+/* checklist */
+.chk{counter-reset:chk}
+.chk-item{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.chk-item::before{counter-increment:chk;content:"0" counter(chk);font:500 14px var(--mono);color:var(--acc);filter:brightness(.6);padding-top:6px}
+.chk-item h2{font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}
+.chk-box{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:16px;color:var(--ink)}
+.chk-box input{width:20px;height:20px;margin-top:3px;accent-color:#1f4a38}
+.lp-print{display:none}
+@media print{.bgx,.nav,.lp-band,.lp-foot,.lp-cta,.svc{display:none!important}.legal{padding-top:0}.lp-print{display:block}}

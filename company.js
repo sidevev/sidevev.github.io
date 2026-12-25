@@ -10,7 +10,20 @@ window.COMPANY = {
   address: "Ekornrudvegen 30, 2052 Jessheim",     // street address, postcode and city
   phone:   "+47 409 66 449",
   email:   "hei@sidevev.no",
-  brand:   "Sidevev"        // service / brand name
+  brand:   "Sidevev",       // service / brand name
+
+  /* Google Ads / Google Analytics – leave empty until the accounts exist.
+     googleAdsId: "AW-XXXXXXXXXX"  (Google Ads > Goals > Conversions > Tag setup)
+     googleAdsConversionLabel: the label after the slash in the conversion snippet
+        (send_to: 'AW-XXXXXXXXXX/AbCdEfGhIj'), for the contact form (#intake-form).
+     googleAdsLeadMagnetLabel: optional separate conversion label for the free checklist form.
+     ga4Id: "G-XXXXXXXXXX"  (optional Google Analytics 4 measurement ID)
+     Tags load with Google Consent Mode v2 (see consent.js); nothing is stored
+     on the visitor's device before consent. */
+  googleAdsId: "",
+  googleAdsConversionLabel: "",
+  googleAdsLeadMagnetLabel: "",
+  ga4Id: ""
 };
 
 (function () {
@@ -26,15 +39,28 @@ window.COMPANY = {
   });
 })();
 
-/* schema.org JSON-LD (ProfessionalService) built from the values above; placeholders "[...]" are left out */
+/* schema.org JSON-LD (ProfessionalService + LocalBusiness) built from the values above; placeholders "[...]" are left out */
 (function () {
   var c = window.COMPANY || {}, ok = function (v) { return v && String(v).charAt(0) !== '['; };
-  var ld = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: ok(c.name) ? c.name : (c.brand || 'Sidevev'), alternateName: c.brand || 'Sidevev',
-    description: 'Norsk webstudio som designer, bygger og følger opp nettsider for norske bedrifter.', url: 'https://sidevev.no/',
-    areaServed: { '@type': 'Country', name: 'Norge' }, knowsLanguage: ['nb', 'en'], priceRange: '20000-90000+ NOK' };
+  var ld = { '@context': 'https://schema.org', '@type': ['ProfessionalService', 'LocalBusiness'], '@id': 'https://sidevev.no/#business',
+    name: c.brand || 'Sidevev', alternateName: c.brand || 'Sidevev',
+    description: 'Norsk webstudio som lager nettsider for bedrifter og småbedrifter til fastpris – webdesign i Oslo, Akershus og hele Norge, også for håndverkere.',
+    url: 'https://sidevev.no/', image: 'https://sidevev.no/assets/og-preview.png', logo: 'https://sidevev.no/assets/icon-512.png',
+    areaServed: [{ '@type': 'City', name: 'Oslo' }, { '@type': 'AdministrativeArea', name: 'Akershus' }, { '@type': 'Country', name: 'Norge' }],
+    knowsLanguage: ['nb', 'en'], priceRange: '20000-90000+ NOK',
+    makesOffer: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Nettside for bedrift', serviceType: 'Webdesign og nettsideutvikling' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Nettside for håndverkere' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Webdesign Oslo og Akershus' } }
+    ] };
+  if (ok(c.name)) ld.legalName = c.name;
   if (ok(c.phone)) ld.telephone = c.phone;
   if (ok(c.email)) ld.email = c.email;
-  if (ok(c.address)) ld.address = { '@type': 'PostalAddress', streetAddress: c.address, addressCountry: 'NO' };
+  if (ok(c.address)) {
+    var m = String(c.address).match(/^(.+?),\s*(\d{4})\s+(.+)$/);
+    ld.address = m ? { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressCountry: 'NO' }
+                   : { '@type': 'PostalAddress', streetAddress: c.address, addressCountry: 'NO' };
+  }
   if (ok(c.orgnr)) ld.identifier = { '@type': 'PropertyValue', propertyID: 'Organisasjonsnummer', value: c.orgnr };
   var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
 })();
