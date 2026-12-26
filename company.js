@@ -20,6 +20,10 @@ window.COMPANY = {
      ga4Id: "G-XXXXXXXXXX"  (optional Google Analytics 4 measurement ID)
      Tags load with Google Consent Mode v2 (see consent.js); nothing is stored
      on the visitor's device before consent. */
+  /* NOTE: the Google Ads tag AW-18657119863 is installed directly in <head> of every
+     page. Leave googleAdsId empty here so the tag is not loaded twice.
+     googleAdsConversionLabel stays empty on purpose: the conversion is codeless
+     (URL-based) and is counted when the visitor reaches takk.html. */
   googleAdsId: "",
   googleAdsConversionLabel: "",
   googleAdsLeadMagnetLabel: "",

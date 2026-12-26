@@ -5,8 +5,12 @@
      analytics_storage, ad_user_data, ad_personalization).
    - Remembers the visitor's choice in localStorage ('sidevev_consent_v1').
    - Shows a bokmål/English banner: Godta alle / Kun nødvendige / Innstillinger.
-   - Loads gtag.js only when company.js defines googleAdsId ("AW-...") and/or
-     ga4Id ("G-..."). With Consent Mode v2 the tag may load before a choice
+   - The Google Ads tag AW-18657119863 is installed statically in <head> on
+     every page (right after this file). Otherwise loads gtag.js only when
+     company.js defines googleAdsId ("AW-...") and/or ga4Id ("G-...").
+   - The lead conversion "Trimiteți un formular de client potențial" is a
+     codeless (URL-based) Google Ads conversion counted on takk.html, so no
+     conversion event snippet is fired on form submit (avoids double counting). With Consent Mode v2 the tag may load before a choice
      (cookieless pings); nothing is stored on the device until consent.
    - Fires a conversion when the contact form (#intake-form) or the lead
      magnet form is sent successfully (events 'sidevev:conversion').
@@ -51,6 +55,12 @@
     if (loaded) return;
     var i = ids(); if (!i.ads && !i.ga) return;
     loaded = true;
+    /* The Google Ads tag (AW-...) is installed statically in <head> on every page.
+       If it is already there, do not load gtag.js or send config a second time. */
+    if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) {
+      pending.splice(0).forEach(function (fn) { fn(); });
+      return;
+    }
     var s = document.createElement('script'); s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(i.ads || i.ga);
     document.head.appendChild(s);
