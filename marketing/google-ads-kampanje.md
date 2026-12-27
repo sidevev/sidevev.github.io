@@ -294,6 +294,6 @@ Nettsiden har allerede **Google Consent Mode v2** og samtykkebanner. Du trenger 
 ## 10. SEO – det som er gjort på nettsiden
 
 - Forsiden: ny tittel «Nettside for bedrift til fastpris | Sidevev», ny metabeskrivelse, Open Graph, nye FAQ-spørsmål om pris, håndverkere og Oslo/Akershus, FAQ-schema.
-- JSON-LD ProfessionalService/LocalBusiness med adresse Ekornrudvegen 30, 2052 Jessheim, telefon +47 409 66 449, e-post hei@sidevev.no og område Oslo, Akershus, Norge.
+- JSON-LD ProfessionalService/LocalBusiness med adresse Jessheim, Akershus, telefon +47 409 66 449, e-post hei@sidevev.no og område Oslo, Akershus, Norge.
 - Nye sider: /nettside-for-bedrift.html, /nettside-handverker.html, /webdesign-oslo.html, /lage-nettside-pris.html, /gratis-sjekkliste.html – alle i sitemap.xml.
 - Neste steg (anbefalt): legg sidevev.no inn i **Google Search Console**, send inn sitemap, og opprett **Google Business Profile** med samme navn, adresse og telefon.

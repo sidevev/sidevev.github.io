@@ -146,7 +146,7 @@ Takk for at du lastet ned sjekklisten!
 Vennlig hilsen
 Sidevev
 hei@sidevev.no · +47 409 66 449
-Ekornrudvegen 30, 2052 Jessheim
+Jessheim, Akershus
 
 *Vil du ikke motta flere e-poster fra oss? Svar «stopp», så tar vi deg av listen.*
 

@@ -1,0 +1,53 @@
+# Sidevev — Webdesign og automatisering for norske bedrifter
+
+> Sidevev er et norsk webstudio som lager moderne, raske nettsider for bedrifter og småbedrifter til fastpris, avtalt skriftlig i tilbudet før arbeidet starter. Sidevev lager også automatisering og integrasjoner (Vipps-betalinger, synkronisering med Fiken eller Tripletex, interne systemer). Sidevev holder til på Jessheim i Akershus og betjener bedrifter i Oslo, Akershus og hele Norge. Alt kan gjøres digitalt, fra første samtale til lansering.
+
+Sidevev drives av BABOI SIKTNORGE ENK (registrert i Brønnøysundregistrene som BABOI SIKTNORGE), organisasjonsnummer 938 774 188.
+
+## Kontakt
+
+- Nettside: https://sidevev.no/
+- E-post: hei@sidevev.no
+- Telefon: +47 409 66 449
+- Område: Oslo, Akershus og hele Norge
+- Språk: norsk (bokmål) og engelsk
+
+## Pakker og priser
+
+Priser i NOK, eks. mva. der dette gjelder. Endelig pris avhenger av omfanget og gis som fastpris i tilbudet. Alle pakker kan betales i avdrag over opptil 12 måneder.
+
+- **Launch – 20 000 – 35 000 kr**: moderne og rask nettside, tilpasset mobil, grunnleggende SEO-oppsett. Passer for enkeltpersonforetak og små lokale bedrifter, for eksempel frisør, rørlegger, kafé og håndverkere.
+- **Automation – 45 000 – 75 000 kr**: helt skreddersydd design, Vipps-betalinger og synkronisering med Fiken eller Tripletex. Passer for bedrifter i vekst som selger på nett eller tar imot betalinger.
+- **Enterprise – fra 90 000 kr**: bygget fra bunnen, integrasjon med komplekse interne systemer og headless-løsninger. Passer for etablerte selskaper med interne systemer, mange integrasjoner eller høy trafikk.
+- **Growth Care – 1 290 kr/mnd.**: valgfri driftsavtale for Automation-kunder. Inkluderer alt i Launch Care (hosting og SSL, fornyelse av .no-domenet, sikkerhets- og programvareoppdateringer, sikkerhetskopi, overvåking av oppetid, support på e-post), pluss daglig sikkerhetskopi, overvåking av Vipps-betalinger og integrasjoner med Fiken/Tripletex, prioritert support på e-post og telefon, inntil tre timer med endringer per måned og månedlig rapport om ytelse og besøkende.
+- Andre valgfrie driftsavtaler: Launch Care 690 kr/mnd. og Enterprise Care fra 4 900 kr/mnd. Driftsavtaler kan sies opp med én måneds varsel. Uten driftsavtale blir nettsiden overlevert med hostingen i kundens navn.
+
+## Tjenester
+
+- Bedriftsnettsider for små og mellomstore bedrifter
+- Skreddersydde nettsider og nettbutikker
+- Nettsider for håndverkere (rørleggere, elektrikere, snekkere, byggefirmaer, malere) med tydelige tjenester, kontaktinformasjon og skjema for henvendelser
+- Vipps-betaling og synkronisering med Fiken eller Tripletex
+- Headless-løsninger og integrasjon med interne systemer
+- Drift og vedlikehold
+
+## Slik fungerer det
+
+1. Gratis konsultasjon om bedriften, målene og behovene.
+2. Designforslag som kunden godkjenner før bygging.
+3. Utvikling og testing på datamaskin og mobil.
+4. Lansering og videre oppfølging.
+
+## Sider
+
+- [Sidevev – forside](https://sidevev.no/): oversikt over tjenester, designeksempler, prosess, priser, driftsavtaler og spørsmål og svar.
+- [Webdesign Oslo og Akershus](https://sidevev.no/webdesign-oslo.html): webdesign og nettsider for bedrifter i Oslo, Akershus og på Romerike (blant annet Jessheim, Lillestrøm, Kløfta og Gardermoen-området).
+- [Nettside for bedrift](https://sidevev.no/nettside-for-bedrift.html): profesjonelle nettsider for bedrifter og småbedrifter i Norge, til fastpris.
+- [Lage nettside – pris](https://sidevev.no/lage-nettside-pris.html): hva det koster å lage en nettside, hva fastpris betyr, månedlige kostnader og betaling i avdrag.
+- [Nettside for håndverkere](https://sidevev.no/nettside-handverker.html): nettsider for rørleggere, elektrikere, snekkere, byggefirmaer og malere.
+- [Gratis sjekkliste](https://sidevev.no/gratis-sjekkliste.html): 7 ting en norsk bedriftsnettside må ha for å gi kunder i 2026.
+
+## Merknader
+
+- Designeksemplene på sidevev.no er fiktive eksempler laget for å vise hva Sidevev kan designe. De er ikke kunder.
+- Juridisk informasjon: [Personvern](https://sidevev.no/personvern.html), [Salgsvilkår](https://sidevev.no/vilkar.html), [Informasjonskapsler](https://sidevev.no/cookies.html).

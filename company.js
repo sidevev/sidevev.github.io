@@ -7,7 +7,7 @@
 window.COMPANY = {
   name:    "BABOI SIKTNORGE ENK",   // legal company name, e.g. the ENK registered in Brønnøysund
   orgnr:   "938 774 188",     // organisation number
-  address: "Ekornrudvegen 30, 2052 Jessheim",     // street address, postcode and city
+  address: "Jessheim, Akershus",     // public location only (city and county) – never the home street address
   phone:   "+47 409 66 449",
   email:   "hei@sidevev.no",
   brand:   "Sidevev",       // service / brand name
@@ -60,11 +60,9 @@ window.COMPANY = {
   if (ok(c.name)) ld.legalName = c.name;
   if (ok(c.phone)) ld.telephone = c.phone;
   if (ok(c.email)) ld.email = c.email;
-  if (ok(c.address)) {
-    var m = String(c.address).match(/^(.+?),\s*(\d{4})\s+(.+)$/);
-    ld.address = m ? { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressCountry: 'NO' }
-                   : { '@type': 'PostalAddress', streetAddress: c.address, addressCountry: 'NO' };
-  }
+  // Location only at city/county level; the home street address is never published in schema.
+  ld.address = { '@type': 'PostalAddress', addressLocality: 'Jessheim', addressRegion: 'Akershus', addressCountry: 'NO' };
+  ld.sameAs = ['https://www.proff.no/selskap/baboi-siktnorge/jessheim/dataprogramvare-og-utvikling/IFIX6SS009O', 'https://www.trustpilot.com/review/sidevev.no'];
   if (ok(c.orgnr)) ld.identifier = { '@type': 'PropertyValue', propertyID: 'Organisasjonsnummer', value: c.orgnr };
   var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
 })();
