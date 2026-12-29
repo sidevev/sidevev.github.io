@@ -322,8 +322,6 @@
   /* studio images drift at different speeds */
   gsap.fromTo('.sp1', { y: 30 }, { y: -20, ease: 'none', scrollTrigger: { trigger: '.studio-pics', start: 'top bottom', end: 'bottom top', scrub: true } });
   gsap.fromTo('.sp2', { y: -20 }, { y: 30, ease: 'none', scrollTrigger: { trigger: '.studio-pics', start: 'top bottom', end: 'bottom top', scrub: true } });
-  /* full-bleed band parallax */
-  gsap.fromTo('.band-media img', { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.band', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* gentle fades */
   var FADE = '.srv, .why-grid li, .plan, .care-col, .helper, .faq-list details, .w-card figcaption, .sp';
