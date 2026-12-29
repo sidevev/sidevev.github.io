@@ -135,7 +135,7 @@ Hvis sjekklisten viste at nettsiden din mangler flere punkter, kan vi hjelpe deg
 - **Gratis første samtale** om bedriften din og hva du trenger.
 - **Du ser og godkjenner designforslaget** før vi bygger.
 - **Fastpris i tilbudet** før vi starter.
-- Priser: Launch 20 000 – 35 000 kr, Automation 45 000 – 75 000 kr, Enterprise fra 90 000 kr (eks. mva. der dette gjelder). Alle pakker kan betales i avdrag over opptil 12 måneder.
+- Priser: Launch 20 000 – 35 000 kr og Enterprise fra 35 000 kr (eks. mva. der dette gjelder). Alle pakker kan betales i avdrag over opptil 12 måneder.
 
 👉 [Be om en gratis konsultasjon](https://sidevev.no/#contact)
 

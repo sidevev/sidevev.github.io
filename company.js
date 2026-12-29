@@ -51,7 +51,7 @@ window.COMPANY = {
     description: 'Norsk webstudio som lager nettsider for bedrifter og småbedrifter til fastpris – webdesign i Oslo, Akershus og hele Norge, også for håndverkere.',
     url: 'https://sidevev.no/', image: 'https://sidevev.no/assets/og-preview.png', logo: 'https://sidevev.no/assets/icon-512.png',
     areaServed: [{ '@type': 'City', name: 'Oslo' }, { '@type': 'AdministrativeArea', name: 'Akershus' }, { '@type': 'Country', name: 'Norge' }],
-    knowsLanguage: ['nb', 'en'], priceRange: '20000-90000+ NOK',
+    knowsLanguage: ['nb', 'en'], priceRange: '20000-35000+ NOK',
     makesOffer: [
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Nettside for bedrift', serviceType: 'Webdesign og nettsideutvikling' } },
       { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Nettside for håndverkere' } },
@@ -73,21 +73,20 @@ window.COMPANY = {
    ===================================================================== */
 window.SIDEV_PRICES = {
   special: {
-    setupNormal: 81999,   // ordinary setup price (struck through)
-    setupOffer:  80000,   // SPECIAL setup price
+    setupNormal: 80000,   // ordinary setup price (struck through)
+    setupOffer:  52000,   // SPECIAL setup price (35 % off)
     monthNormal: 1689,    // ordinary monthly price (struck through)
     monthOffer:  1290     // SPECIAL monthly price
   },
   careDiscount: {         // discount on the package when the care plan runs >= 12 months
     Launch: 2000,
-    Automation: 5000,
     Enterprise: 10000
   }
 };
 
 (function () {
   var P = window.SIDEV_PRICES; if (!P) return;
-  var CARE = { Launch: 'Launch Care', Automation: 'Growth Care', Enterprise: 'Enterprise Care' };
+  var CARE = { Launch: 'Launch Care', Enterprise: 'Enterprise Care' };
   function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'); }
   function lang() { return document.documentElement.lang === 'en' ? 'en' : 'nb'; }
   function kr(n) { return fmt(n) + ' kr'; }
@@ -109,4 +108,32 @@ window.SIDEV_PRICES = {
   }
   fill();
   document.addEventListener('sidevev:lang', fill);
+})();
+
+/* 35 % discount countdown. Fixed deadline; hides the discount tag, countdown and savings line when it ends. */
+(function () {
+  var END = Date.parse('2027-01-12T23:59:59+01:00');
+  var timer = null;
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var left = END - Date.now();
+    var tags = document.querySelectorAll('[data-deal]');
+    if (left <= 0) {
+      tags.forEach(function (el) { el.hidden = true; });
+      if (timer) { clearInterval(timer); timer = null; }
+      return;
+    }
+    var t = Math.floor(left / 1000);
+    var d = Math.floor(t / 86400), h = Math.floor(t % 86400 / 3600), m = Math.floor(t % 3600 / 60), sec = t % 60;
+    var en = document.documentElement.lang === 'en';
+    var txt = d + 'd ' + pad(h) + (en ? 'h ' : 't ') + pad(m) + 'm ' + pad(sec) + 's';
+    document.querySelectorAll('[data-countdown]').forEach(function (el) {
+      if (el.textContent !== txt) el.textContent = txt;
+      el.setAttribute('aria-label', (en ? 'Offer ends in ' : 'Tilbudet varer i ') + txt);
+    });
+  }
+  if (!document.querySelector('[data-countdown]')) return;
+  tick();
+  if (Date.now() < END) timer = setInterval(tick, 1000);
+  document.addEventListener('sidevev:lang', tick);
 })();

@@ -16,11 +16,10 @@ Sidevev drives av BABOI SIKTNORGE ENK (registrert i Brønnøysundregistrene som 
 
 Priser i NOK, eks. mva. der dette gjelder. Endelig pris avhenger av omfanget og gis som fastpris i tilbudet. Alle pakker kan betales i avdrag over opptil 12 måneder.
 
-- **Launch – 20 000 – 35 000 kr**: moderne og rask nettside, tilpasset mobil, grunnleggende SEO-oppsett. Passer for enkeltpersonforetak og små lokale bedrifter, for eksempel frisør, rørlegger, kafé og håndverkere.
-- **Automation – 45 000 – 75 000 kr**: helt skreddersydd design, Vipps-betalinger og synkronisering med Fiken eller Tripletex. Passer for bedrifter i vekst som selger på nett eller tar imot betalinger.
-- **Enterprise – fra 90 000 kr**: bygget fra bunnen, integrasjon med komplekse interne systemer og headless-løsninger. Passer for etablerte selskaper med interne systemer, mange integrasjoner eller høy trafikk.
-- **Growth Care – 1 290 kr/mnd.**: valgfri driftsavtale for Automation-kunder. Inkluderer alt i Launch Care (hosting og SSL, fornyelse av .no-domenet, sikkerhets- og programvareoppdateringer, sikkerhetskopi, overvåking av oppetid, support på e-post), pluss daglig sikkerhetskopi, overvåking av Vipps-betalinger og integrasjoner med Fiken/Tripletex, prioritert support på e-post og telefon, inntil tre timer med endringer per måned og månedlig rapport om ytelse og besøkende.
-- Andre valgfrie driftsavtaler: Launch Care 690 kr/mnd. og Enterprise Care fra 4 900 kr/mnd. Driftsavtaler kan sies opp med én måneds varsel. Uten driftsavtale blir nettsiden overlevert med hostingen i kundens navn.
+- **Launch – 20 000 – 35 000 kr** (35 % rabatt, du sparer 7 000 – 12 250 kr): ferdig nettside bygget for deg, klar til å skaffe kunder; ser bra ut og er enkel å bruke på både mobil og PC; kontaktskjema og ring-knapp som sender forespørsler rett til innboksen din; satt opp for Google, slik at lokale kunder faktisk finner bedriften din; kan betales i avdrag over opptil 12 måneder. Passer for små og lokale bedrifter, for eksempel frisør, rørlegger, kafé og håndverkere.
+- **Enterprise – fra 35 000 kr** (35 % rabatt, du sparer fra 12 250 kr): alt i Launch inkludert, pluss Vipps-betaling, nettbestilling for restauranter, timebestilling for klinikker og salonger, automatisk kobling mot Fiken eller Tripletex, og kobling til systemene bedriften bruker i dag (som lager, kasse eller kundeliste). Bygget fra bunnen for høy fart og mye trafikk. Kan betales i avdrag over opptil 12 måneder.
+- **Nettbutikk SPECIAL**: oppstart 52 000 kr (før 80 000 kr, 35 % rabatt, du sparer 28 000 kr) + 1 290 kr/mnd. Skreddersydd premium nettbutikk for klesbutikker og andre nettbutikker.
+- Valgfrie driftsavtaler: Launch Care 690 kr/mnd. og Enterprise Care fra 4 900 kr/mnd. Driftsavtaler kan sies opp med én måneds varsel. Uten driftsavtale blir nettsiden overlevert med hostingen i kundens navn.
 
 ## Tjenester
 
@@ -28,7 +27,7 @@ Priser i NOK, eks. mva. der dette gjelder. Endelig pris avhenger av omfanget og 
 - Skreddersydde nettsider og nettbutikker
 - Nettsider for håndverkere (rørleggere, elektrikere, snekkere, byggefirmaer, malere) med tydelige tjenester, kontaktinformasjon og skjema for henvendelser
 - Vipps-betaling og synkronisering med Fiken eller Tripletex
-- Headless-løsninger og integrasjon med interne systemer
+- Raske nettsider bygget for mye trafikk, koblet til systemene bedriften bruker i dag
 - Drift og vedlikehold
 
 ## Slik fungerer det

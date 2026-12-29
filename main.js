@@ -25,8 +25,37 @@
     else { var y = el.getBoundingClientRect().top + scrollY + off; scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' }); }
   }
   var form = document.getElementById('intake-form');
+  var PROMO_END = Date.parse('2027-01-12T23:59:59+01:00');
+  var CODE_NOTES = {
+    SIDEVEV35: { nb: '35 % rabattkode aktivert', en: '35% discount code applied' },
+    NEWYEAR2027: { nb: '50 % totalt – Nyttår 2027', en: '50% total – New Year 2027' }
+  };
+  function updateCodeNote() {
+    var inp = form && form.elements.discount_code; var note = document.getElementById('code-note');
+    if (!inp || !note) return;
+    var c = CODE_NOTES[String(inp.value).trim().toUpperCase()];
+    if (!c) { note.hidden = true; return; }
+    var span = note.querySelector('span') || note;
+    span.removeAttribute('data-i18n');
+    span.textContent = document.documentElement.lang === 'en' ? c.en : c.nb;
+    note.hidden = false;
+  }
+  function applyPromoCode() {
+    var inp = form && form.elements.discount_code; if (!inp) return;
+    if (Date.now() >= PROMO_END) return;
+    if (!String(inp.value).trim()) inp.value = 'SIDEVEV35';
+    updateCodeNote();
+  }
+  window.SidevevSetDiscountCode = function (code) {
+    var inp = form && form.elements.discount_code; if (!inp) return;
+    inp.value = code; updateCodeNote();
+  };
+  if (form && form.elements.discount_code) {
+    form.elements.discount_code.addEventListener('input', updateCodeNote);
+    document.addEventListener('sidevev:lang', updateCodeNote);
+  }
   function goContact(pkg) {
-    if (typeof pkg === 'string') form.elements.package.value = pkg;
+    if (typeof pkg === 'string') { form.elements.package.value = pkg; applyPromoCode(); }
     showForm();
     goTo(document.getElementById('contact'));
     setTimeout(function () { try { form.elements.name.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 1200);
@@ -148,6 +177,7 @@
       Bedrift: data.business || '',
       Bransje: data.category || '',
       Pakke: data.package || 'Ikke sikker ennå',
+      discount_code: data.discount_code || '',
       Beskrivelse: data.idea || '',
       'E-post': data.email || '',
       Telefon: data.phone || '',

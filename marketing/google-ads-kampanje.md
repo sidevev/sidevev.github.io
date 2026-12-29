@@ -163,7 +163,7 @@
 | # | Beskrivelse | Tegn |
 |---|---|---|
 | 1 | Nettsider for rørleggere, elektrikere, snekkere og malere. Fastpris i tilbudet. | 79 |
-| 2 | Launch: 20 000 – 35 000 kr. Automation: 45 000 – 75 000 kr. Se prisene på siden. | 80 |
+| 2 | Launch: 20 000 – 35 000 kr. Enterprise: fra 35 000 kr. Se prisene på siden. | 80 |
 | 3 | Tydelige tjenester, synlig telefonnummer og skjema som sender henvendelser til deg. | 83 |
 | 4 | Gratis første samtale og designforslag før vi bygger. Ring +47 409 66 449. | 74 |
 

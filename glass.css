@@ -226,3 +226,137 @@ body{background:transparent!important;color:var(--ink)}
 .sp-more:hover{text-decoration-color:#0f766e!important}
 .sp-fine{color:rgba(13,31,26,.62)!important}
 .inst-note-sp{border-color:rgba(13,31,26,.16)!important;border-left:3px solid #84cc16!important;background:rgba(205,242,63,.14)!important;color:#0d1f1a!important}
+
+/* ===== 2026-12-29: two pricing tiers as separate frosted-glass cards + discreet 35 % deal tags ===== */
+#pricing{position:relative;isolation:isolate}
+#pricing::before{content:"";position:absolute;inset:6% -4% 10%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(38% 46% at 24% 46%,rgba(14,165,164,.20),rgba(14,165,164,0) 70%),
+    radial-gradient(36% 44% at 78% 40%,rgba(205,242,63,.30),rgba(205,242,63,0) 70%),
+    radial-gradient(30% 36% at 56% 88%,rgba(15,118,110,.12),rgba(15,118,110,0) 72%)}
+#pricing>.wrap{position:relative;z-index:1}
+.plans{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:24px!important;max-width:980px;margin-left:auto;margin-right:auto}
+.plans .plan{padding:clamp(28px,2.8vw,36px)!important;border-radius:24px!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.66),rgba(255,255,255,.40))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;
+  border:1px solid rgba(255,255,255,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 0 0 1px rgba(13,31,26,.07),0 28px 60px -30px rgba(13,31,26,.26),0 4px 12px -6px rgba(13,31,26,.08)!important}
+.plans .plan.plan-enterprise{
+  background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(226,240,234,.50) 60%,rgba(214,234,226,.46))!important;
+  border-color:rgba(255,255,255,.9)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 0 0 1px rgba(15,118,110,.20),0 32px 68px -30px rgba(13,31,26,.32),0 0 40px -18px rgba(14,165,164,.35)!important}
+@media (hover:hover){
+  .plans .plan:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.95)!important;
+    box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(14,165,164,.28),0 40px 80px -32px rgba(13,31,26,.32),0 0 36px -14px rgba(14,165,164,.30)!important;background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.56))!important}
+  .plans .plan.plan-enterprise:hover{background:linear-gradient(160deg,rgba(255,255,255,.74),rgba(226,240,234,.62))!important;
+    box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(15,118,110,.38),0 44px 84px -32px rgba(13,31,26,.36),0 0 44px -14px rgba(14,165,164,.40)!important}
+}
+.care-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:980px;margin-left:auto;margin-right:auto;gap:24px!important}
+@media (max-width:1000px){.plans{grid-template-columns:minmax(0,1fr)!important;max-width:620px;gap:20px!important}}
+@media (max-width:900px){.care-grid{grid-template-columns:minmax(0,1fr)!important;max-width:620px;gap:20px!important}}
+@media (max-width:600px){.plans .plan{padding:28px 24px!important;border-radius:22px!important}}
+
+/* price + discreet deal tags */
+.plan-price-deal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;white-space:normal}
+.plan-price-deal .plan-now{font:inherit;color:inherit;flex-basis:100%}
+.sheet-price.plan-price-deal{margin:10px 0 4px;font:500 clamp(22px,2vw,28px)/1.15 var(--sans);letter-spacing:-.03em}
+.deal-tag{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.off-badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;background:rgba(16,185,129,.10);color:#065f46;border:1px solid rgba(16,185,129,.28);font:600 11px/1.3 var(--mono);letter-spacing:.03em;white-space:nowrap}
+.deal-count{font:500 11px/1.3 var(--mono);letter-spacing:.02em;color:rgba(13,31,26,.62);font-variant-numeric:tabular-nums;white-space:nowrap}
+.deal-count:empty{display:none}
+.save-badge{display:inline-flex;align-items:center;font:500 12px/1.35 var(--sans);color:#065f46;letter-spacing:0}
+.deal-tag[hidden],.save-badge[hidden]{display:none!important}
+.sp-offer-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.off-badge-sheet{margin-left:8px}
+
+/* SPECIAL offer card: same self-contained frosted-glass framing */
+.sp-offer{padding:clamp(28px,2.8vw,36px)!important;border-radius:24px!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.70),rgba(255,255,255,.46))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%)!important;backdrop-filter:blur(18px) saturate(140%)!important;
+  border:1px solid rgba(255,255,255,.85)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 0 0 1px rgba(13,31,26,.08),0 30px 64px -30px rgba(13,31,26,.30),0 0 40px -20px rgba(205,242,63,.45)!important}
+@media (max-width:600px){.sp-offer{padding:28px 22px!important;border-radius:22px!important}}
+
+/* landing-page price tables: each package as its own card row */
+.lp-price{border-collapse:separate!important;border-spacing:0 14px!important}
+.lp-price tbody tr td{background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border-top:1px solid rgba(255,255,255,.85);border-bottom:1px solid rgba(13,31,26,.08)!important;padding:20px 18px!important;
+  box-shadow:0 18px 40px -30px rgba(13,31,26,.28)}
+.lp-price tbody tr td:first-child{border-left:1px solid rgba(13,31,26,.08);border-radius:20px 0 0 20px}
+.lp-price tbody tr td:last-child{border-right:1px solid rgba(13,31,26,.08);border-radius:0 20px 20px 0}
+.lp-deal{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.lp-deal b{font-weight:500;color:var(--ink);white-space:nowrap}
+@media (max-width:640px){
+  .lp-price,.lp-price tbody,.lp-price tr,.lp-price td{display:block;width:100%}
+  .lp-price thead{display:none}
+  .lp-price tr{margin:0 0 16px;border-radius:20px;overflow:hidden;border:1px solid rgba(13,31,26,.08);background:rgba(255,255,255,.66);box-shadow:0 18px 40px -30px rgba(13,31,26,.28)}
+  .lp-price tbody tr td{border:0!important;border-radius:0!important;box-shadow:none;background:transparent;padding:6px 20px!important}
+  .lp-price tbody tr td:first-child{padding-top:20px!important;font-size:20px}
+  .lp-price tbody tr td:last-child{padding-bottom:20px!important}
+}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .plans .plan,.sp-offer,.lp-price tbody tr td{background:rgba(255,255,255,.96)!important}
+}
+
+.plans .plan+.plan{border-left:1px solid rgba(255,255,255,.85)!important}
+@media (max-width:1000px){.plans .plan+.plan{border-top:1px solid rgba(255,255,255,.85)!important}}
+.deal-code{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;border:1px dashed rgba(13,31,26,.26);background:rgba(255,255,255,.55);font:500 11px/1.3 var(--mono);letter-spacing:.03em;color:rgba(13,31,26,.70);white-space:nowrap}
+.deal-code b{font-weight:600;color:#0d1f1a;letter-spacing:.06em}
+.fld-code{display:grid;gap:8px}
+.fld-code label{display:flex;gap:6px;align-items:baseline}
+.fld-code .opt{font-weight:400;color:var(--mut);font-size:.9em}
+.fld-code input{text-transform:uppercase;letter-spacing:.06em}
+.code-note{margin:0;font:500 12.5px/1.4 var(--sans);color:#065f46}
+.code-note[hidden]{display:none}
+
+/* New Year 2027 glass popup + floating discount pill */
+.ny-pop{position:fixed;inset:0;z-index:1200;display:flex;align-items:flex-end;justify-content:flex-end;padding:20px;pointer-events:none}
+.ny-pop[hidden]{display:none}
+.ny-backdrop{position:absolute;inset:0;background:rgba(13,31,26,.18);opacity:0;transition:opacity .3s ease;pointer-events:auto}
+.ny-card{position:relative;pointer-events:auto;width:min(420px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:28px 28px 24px;border-radius:24px;
+  background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(255,255,255,.62));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 0 0 1px rgba(13,31,26,.08),0 30px 70px -28px rgba(13,31,26,.38);
+  color:#0d1f1a;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .35s cubic-bezier(.22,1,.36,1),transform .35s cubic-bezier(.22,1,.36,1)}
+.ny-pop.is-open .ny-backdrop{opacity:1}
+.ny-pop.is-open .ny-card{opacity:1;transform:none}
+.ny-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(13,31,26,.12);background:rgba(255,255,255,.7);color:#0d1f1a;display:grid;place-items:center;cursor:pointer}
+.ny-close svg{width:16px;height:16px}
+.ny-kicker{display:inline-flex;padding:4px 9px;border-radius:999px;background:rgba(205,242,63,.45);color:#0d1f1a!important;font-size:11px;letter-spacing:.08em}
+.ny-card h2{margin:14px 0 8px;font:500 clamp(22px,2.2vw,27px)/1.15 var(--sans);letter-spacing:-.03em;padding-right:28px}
+.ny-p{margin:0 0 16px;color:rgba(13,31,26,.76);font-size:15px;line-height:1.5}
+.ny-form{display:grid;gap:10px}
+.ny-form[hidden],.ny-done[hidden]{display:none}
+.ny-fld{display:grid;gap:5px;font-size:13.5px;color:rgba(13,31,26,.78)}
+.ny-fld input{width:100%;min-height:46px;padding:11px 14px;border-radius:14px;border:1px solid rgba(13,31,26,.16);background:rgba(255,255,255,.82);font:400 16px/1.3 var(--sans);color:#0d1f1a}
+.ny-fld input[aria-invalid=true],.ny-consent input[aria-invalid=true]{border-color:#b42318;outline:1px solid #b42318}
+.ny-consent{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;font-size:12.5px;line-height:1.45;color:rgba(13,31,26,.76);margin-top:2px}
+.ny-consent input{width:18px;height:18px;margin:1px 0 0;accent-color:#0f766e}
+.ny-consent a{color:#0d1f1a;text-decoration:underline}
+.ny-submit{width:100%;justify-content:center}
+.ny-code{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px;padding:12px 14px;border-radius:14px;border:1px dashed rgba(13,31,26,.28);background:rgba(255,255,255,.7)}
+.ny-code b{font:600 20px/1 var(--mono);letter-spacing:.08em}
+.ny-copy{border:1px solid rgba(13,31,26,.16);background:#fff;border-radius:999px;padding:7px 12px;font:500 12px var(--mono);cursor:pointer;color:#0d1f1a}
+.ny-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1100;display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(13,31,26,.10),0 14px 34px -16px rgba(13,31,26,.35);
+  color:#0d1f1a;font:500 13px/1 var(--sans);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+.ny-fab[hidden]{display:none}
+.ny-fab svg{width:16px;height:16px;color:#0f766e}
+.ny-fab:hover{transform:translateY(-2px)}
+body:has(dialog[open]) .ny-fab,html.sheet-open .ny-fab{opacity:0;pointer-events:none}
+@media (max-width:600px){.ny-pop{padding:12px;align-items:flex-end;justify-content:center}.ny-card{padding:24px 20px 20px;border-radius:22px}.ny-fab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:9px 13px}}
+@media (prefers-reduced-motion:reduce){.ny-card,.ny-backdrop,.ny-fab{transition:none}}
+/* Rabatt pill morphs in place into the NEWYEAR2027 card (bottom-right origin) */
+.ny-pop{inset:auto;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:block;padding:0;width:auto;height:auto}
+.ny-backdrop{position:fixed;inset:0;background:rgba(13,31,26,.10)}
+.ny-card{position:relative;transform-origin:bottom right;width:var(--pill-w,112px);max-height:var(--pill-h,42px);border-radius:999px;padding:0;overflow:hidden;opacity:1;transform:none;
+  -webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);
+  transition:width .55s cubic-bezier(.22,1,.36,1),max-height .55s cubic-bezier(.22,1,.36,1),border-radius .55s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1),padding .55s cubic-bezier(.22,1,.36,1)}
+.ny-pop.is-open .ny-card{width:min(420px,calc(100vw - 32px));max-height:min(680px,calc(100dvh - 32px));border-radius:24px;padding:28px 28px 24px;overflow:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.98),0 0 0 1px rgba(13,31,26,.08),0 36px 80px -28px rgba(13,31,26,.42)}
+.ny-card>*{opacity:0;transition:opacity .2s ease}
+.ny-pop.is-open .ny-card>*{opacity:1;transition:opacity .3s ease .22s}
+body.ny-open .ny-fab{opacity:0;pointer-events:none;transition:opacity .15s ease}
+@media (max-width:600px){.ny-pop{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:0}.ny-pop.is-open .ny-card{padding:24px 20px 20px;border-radius:22px;max-height:calc(100dvh - 24px)}}
+@media (prefers-reduced-motion:reduce){.ny-card,.ny-card>*{transition:none!important}}
+
+@media (min-width:641px){.lp-price td:first-child{white-space:nowrap;width:1%;padding-right:28px!important}.lp-price td:nth-child(2){min-width:230px}}
