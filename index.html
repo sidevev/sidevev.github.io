@@ -242,8 +242,11 @@
       <h2 id="lm-h"><span data-i18n="lm_h">7 ting en norsk bedriftsnettside må ha for å gi kunder i 2026</span></h2>
       <p class="lm-p"><span data-i18n="lm_p">En kort, praktisk sjekkliste du kan bruke på din egen nettside – eller før du bestiller en ny. Du får tilgang med en gang.</span></p>
     </div>
-    <form class="lm-form" id="leadmagnet-form" action="https://formsubmit.co/ajax/hei@sidevev.no" method="POST" novalidate>
-      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+    <form class="lm-form" id="leadmagnet-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="8f4a49cb-a910-456e-a73a-186e0ec91dfc">
+      <input type="hidden" name="from_name" value="Sidevev Nettside">
+      <input type="hidden" name="subject" value="Ny lead magnet-nedlasting – sidevev.no">
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="botcheck" type="text" tabindex="-1" autocomplete="off"></label></div>
       <label class="fld"><span data-i18n="lm_email">E-postadressen din</span><input name="email" type="email" inputmode="email" autocomplete="email" required></label>
       <button type="submit" class="btn btn-acc btn-lg"><span data-i18n="lm_btn">Send meg sjekklisten</span></button>
       <p class="lm-note"><span data-i18n="lm_note">Vi bruker e-postadressen bare til å sende deg sjekklisten og noen få nyttige oppfølginger. Du kan melde deg av når som helst.</span> <a href="personvern.html"><span data-i18n="foot_privacy">Personvern</span></a></p>
@@ -261,9 +264,12 @@
       <p class="contact-sub"><span data-i18n="form_lead">Fortell oss om bedriften din. Vi kontakter deg for å avtale en gratis konsultasjon.</span></p>
       <ul class="contact-pts"><li><span data-i18n="cp1">Gratis første samtale</span></li><li><span data-i18n="cp2">Du godkjenner designet før vi bygger</span></li><li><span data-i18n="cp3">Ingen betalingsinformasjon nødvendig</span></li></ul>
     </div>
-    <form class="form" id="intake-form" action="https://formsubmit.co/hei@sidevev.no" method="POST" novalidate>
+    <form class="form" id="intake-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="8f4a49cb-a910-456e-a73a-186e0ec91dfc">
+      <input type="hidden" name="from_name" value="Sidevev Nettside">
+      <input type="hidden" name="subject" value="Ny henvendelse fra sidevev.no">
       <div class="form-body">
-        <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label><label>Leave this empty<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label></div>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label><label>Leave this empty<input name="botcheck" type="text" tabindex="-1" autocomplete="off"></label></div>
         <div class="row2">
           <label class="fld"><span data-i18n="f_name">Navnet ditt</span><input name="name" autocomplete="name" required></label>
           <label class="fld"><span data-i18n="f_business">Bedriftens navn</span><input name="business" autocomplete="organization" required></label>
@@ -360,9 +366,9 @@
 <script src="vendor/SplitText.min.js?v=202612252245"></script>
 <script src="vendor/lenis.min.js?v=202612252245"></script>
 <script src="sheet.js?v=202612252245"></script>
-<script src="main.js?v=202612252245"></script>
+<script src="main.js?v=202612291125"></script>
 <script src="v4.js?v=202612252245"></script>
 <script src="showvid.js?v=202612252245" defer></script>
-<script src="leadmagnet.js?v=202612252245" defer></script>
+<script src="leadmagnet.js?v=202612291125" defer></script>
 </body>
 </html>

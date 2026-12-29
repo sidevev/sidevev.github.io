@@ -112,8 +112,8 @@
     if (lenis) { open ? lenis.stop() : lenis.start(); }
   }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['open'] });
 
-  /* contact form: sent to hei@sidevev.no via FormSubmit (AJAX); local backup in this browser; honeypot drops silently */
-  var ENDPOINT = 'https://formsubmit.co/ajax/hei@sidevev.no';
+  /* contact form: sent to hei@sidevev.no via Web3Forms (AJAX); local backup in this browser; honeypot drops silently */
+  var ENDPOINT = 'https://api.web3forms.com/submit';
   function showForm() { form.querySelector('.form-body').hidden = false; form.querySelector('.thanks').hidden = true; }
   function txt(key, fallback) {
     var en = document.documentElement.lang === 'en';
@@ -130,8 +130,8 @@
     var btn = form.querySelector('button[type=submit]'), btnLabel = btn.querySelector('span');
     if (btn.disabled) return;
     var data = Object.fromEntries(new FormData(form).entries());
-    var bot = String(data.website || '').trim() !== '' || String(data._honey || '').trim() !== '';
-    delete data.website; delete data._honey;
+    var bot = String(data.website || '').trim() !== '' || String(data.botcheck || '').trim() !== '';
+    delete data.website; delete data.botcheck; delete data.access_key;
     var thanks = function () { form.reset(); form.querySelector('.form-body').hidden = true; var t = form.querySelector('.thanks'); t.hidden = false; t.focus({ preventScroll: true }); };
     if (bot) { thanks(); return; }
     var ok = true;
@@ -142,6 +142,8 @@
     try { var list = JSON.parse(localStorage.getItem('sidevev-intake') || '[]'); data.at = new Date().toISOString(); list.push(data); localStorage.setItem('sidevev-intake', JSON.stringify(list)); } catch (_) {}
 
     var payload = {
+      access_key: '8f4a49cb-a910-456e-a73a-186e0ec91dfc',
+      from_name: 'Sidevev Nettside',
       Navn: data.name || '',
       Bedrift: data.business || '',
       Bransje: data.category || '',
@@ -149,11 +151,9 @@
       Beskrivelse: data.idea || '',
       'E-post': data.email || '',
       Telefon: data.phone || '',
-      _subject: 'Ny henvendelse fra sidevev.no' + (data.business ? ' – ' + data.business : ''),
-      _template: 'table',
-      _captcha: 'false',
-      _honey: '',
-      _replyto: data.email || ''
+      subject: 'Ny henvendelse fra sidevev.no' + (data.business ? ' – ' + data.business : ''),
+      replyto: data.email || '',
+      botcheck: false
     };
     btn.disabled = true; btn.setAttribute('aria-busy', 'true');
     btnLabel.removeAttribute('data-i18n'); btnLabel.textContent = txt('f_sending');

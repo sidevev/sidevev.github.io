@@ -8,4 +8,4 @@ Dark glass design: translucent dark panels over a warm dusk-lit design-studio ph
 - Company details: edit `company.js`. Prices: `SIDEV_PRICES` block.
 - Bump cache-busting with `./stamp.sh`.
 - Live on https://sidevev.no (custom domain via CNAME file). Indexable: robots.txt allows crawling and points to sitemap.xml. All businesses shown are fictional design examples.
-- Contact form sends to hei@sidevev.no via FormSubmit (https://formsubmit.co/ajax/hei@sidevev.no).
+- Contact form and lead magnet form send to hei@sidevev.no via Web3Forms (https://api.web3forms.com/submit).
