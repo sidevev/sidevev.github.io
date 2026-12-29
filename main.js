@@ -111,7 +111,7 @@
   if (navRow) { navRow.addEventListener('scroll', fades, { passive: true }); addEventListener('resize', fades); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fades); }
   /* highlight the button of the section in view, and keep it visible in the row */
   var pills = Array.prototype.slice.call(hdr.querySelectorAll('.nav-pill'));
-  var ids = ['services', 'work', 'process', 'pricing', 'faq', 'contact']; /* faq/work map to nearest visible link on mobile */
+  var ids = ['services', 'process', 'pricing', 'faq', 'contact'];
   var current = null;
   function setActive() {
     var line = hdrH() + Math.min(innerHeight * 0.3, 220), best = null;
@@ -300,13 +300,7 @@
   if (document.querySelector('.stack')) gsap.fromTo('.stack', { scale: .92, rotateX: 6 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.hero-media', start: 'top 85%', end: 'top 15%', scrub: .6 } });
   gsap.utils.toArray('.frame-view img').forEach(function (img) { gsap.fromTo(img, { yPercent: -3 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: '.stack', start: 'top bottom', end: 'bottom top', scrub: true } }); });
 
-  /* parallax: work images drift inside frames, even column moves at its own speed */
-  gsap.utils.toArray('.w-img img').forEach(function (img) { gsap.fromTo(img, { yPercent: -8 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentNode, start: 'top bottom', end: 'bottom top', scrub: true } }); });
   var mm = gsap.matchMedia();
-  mm.add('(min-width: 721px)', function () {
-    gsap.utils.toArray('.w-grid li:nth-child(even)').forEach(function (li) { gsap.fromTo(li, { y: 140 }, { y: 20, ease: 'none', scrollTrigger: { trigger: '.w-grid', start: 'top bottom', end: 'bottom top', scrub: true } }); });
-  });
-
   /* hero depth: pointer parallax on desktop, scroll parallax for layers */
   mm.add('(hover: hover) and (pointer: fine)', function () {
     var stage = document.querySelector('.hero-stage'); if (!stage) return;
@@ -324,7 +318,7 @@
   gsap.fromTo('.sp2', { y: -20 }, { y: 30, ease: 'none', scrollTrigger: { trigger: '.studio-pics', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* gentle fades */
-  var FADE = '.srv, .why-grid li, .plan, .care-col, .helper, .faq-list details, .w-card figcaption, .sp';
+  var FADE = '.srv, .why-grid li, .plan, .care-col, .helper, .faq-list details, .sp';
   gsap.set(FADE, { y: 22, opacity: 0 });
   ScrollTrigger.batch(FADE, { start: 'top 92%', once: true, onEnter: function (els) { gsap.to(els, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .06, overwrite: true }); } });
 
