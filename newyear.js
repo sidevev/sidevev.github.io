@@ -11,8 +11,19 @@
   var expired = Date.now() >= END;
   if (fab && expired) fab.hidden = true;
   var card = pop.querySelector('.ny-card'), lastFocus = null, autoDone = false;
+  function fitViewport() {
+    var vv = window.visualViewport;
+    var visibleBottom = vv ? vv.height + vv.offsetTop : document.documentElement.clientHeight;
+    var shift = Math.max(0, Math.round(window.innerHeight - visibleBottom));
+    pop.style.setProperty('--ny-shift', shift + 'px');
+    if (fab) fab.style.setProperty('--ny-shift', shift + 'px');
+  }
+  fitViewport();
+  window.addEventListener('resize', fitViewport);
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', fitViewport); window.visualViewport.addEventListener('scroll', fitViewport); }
   function open(auto) {
     if (!pop.hidden) return;
+    fitViewport();
     if (auto && document.querySelector('dialog[open]')) { setTimeout(function () { open(true); }, 3000); return; }
     remember();
     window.removeEventListener('scroll', onScroll);

@@ -360,3 +360,9 @@ body.ny-open .ny-fab{opacity:0;pointer-events:none;transition:opacity .15s ease}
 @media (prefers-reduced-motion:reduce){.ny-card,.ny-card>*{transition:none!important}}
 
 @media (min-width:641px){.lp-price td:first-child{white-space:nowrap;width:1%;padding-right:28px!important}.lp-price td:nth-child(2){min-width:230px}}
+
+/* keep the pill and the expanded card inside the visible mobile viewport */
+.ny-pop{bottom:calc(16px + env(safe-area-inset-bottom) + var(--ny-shift, 0px))}
+.ny-fab{bottom:calc(16px + env(safe-area-inset-bottom) + var(--ny-shift, 0px))}
+.ny-pop.is-open .ny-card{max-height:min(680px, calc(100dvh - 32px - var(--ny-shift, 0px)))}
+@media (max-width:600px){.ny-pop{bottom:calc(12px + env(safe-area-inset-bottom) + var(--ny-shift, 0px))}.ny-fab{bottom:calc(12px + env(safe-area-inset-bottom) + var(--ny-shift, 0px))}.ny-pop.is-open .ny-card{max-height:calc(100dvh - 24px - var(--ny-shift, 0px))}}
