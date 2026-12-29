@@ -228,7 +228,7 @@ body{background:transparent!important;color:var(--ink)}
 .inst-note-sp{border-color:rgba(13,31,26,.16)!important;border-left:3px solid #84cc16!important;background:rgba(205,242,63,.14)!important;color:#0d1f1a!important}
 
 /* ===== 2026-12-29: two pricing tiers as separate frosted-glass cards + discreet 35 % deal tags ===== */
-#pricing{position:relative;isolation:isolate}
+#pricing{position:relative;isolation:isolate;overflow-x:clip}
 #pricing::before{content:"";position:absolute;inset:6% -4% 10%;z-index:0;pointer-events:none;
   background:
     radial-gradient(38% 46% at 24% 46%,rgba(14,165,164,.20),rgba(14,165,164,0) 70%),
