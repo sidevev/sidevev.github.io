@@ -1,9 +1,10 @@
 /* New Year 2027 popup (NEWYEAR2027): once per visitor after ~6 s or 40% scroll, and from the floating "Rabatt" button.
-   Sends name + email to hei@sidevev.no via Web3Forms, only after explicit consent. */
+   Sends name + email to hei@sidevev.no via Web3Forms and adds the visitor to Brevo (Sidevev Leads), only after explicit consent. */
 (function () {
   var pop = document.getElementById('ny-pop'); if (!pop) return;
   var fab = document.getElementById('ny-fab');
   var KEY = 'sidevev-ny2027';
+  var BREVO_FORM_URL = 'https://9e510c30.sibforms.com/serve/MUIFAP78KJYIWv2C5rEWaR1Ee8dWAu74WGlqD03NuO-DHHZqmRNSwfwx_NLCg6oQlcahWDf4yx-XryotIdArk6NXX-4vkhY_wOfdaSBIMfy5y-Ojz4JMnezSMVrq2e4pAR62C2DP33hPcIf7KA0GLaEh8PTFXJ79Bs7NoYC1CKiuk2JndtKRS_Z3NEep-H-Ca_xThD_E1YLeaajf1A==';
   var END = Date.parse('2027-01-12T23:59:59+01:00');
   function en() { return document.documentElement.lang === 'en'; }
   function seen() { try { return localStorage.getItem(KEY) === '1'; } catch (_) { return false; } }
@@ -86,6 +87,16 @@
     btn.disabled = true; label.removeAttribute('data-i18n'); label.textContent = en() ? 'Sending…' : 'Sender…';
     var ctrl = window.AbortController ? new AbortController() : null;
     var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    /* Best-effort subscription in parallel: Web3Forms alone decides when the code is revealed. */
+    try {
+      var brevoData = new FormData();
+      brevoData.append('FIRSTNAME', name);
+      brevoData.append('EMAIL', email);
+      brevoData.append('email_address_check', '');
+      brevoData.append('locale', 'en');
+      brevoData.append('html_type', 'simple');
+      fetch(BREVO_FORM_URL, { method: 'POST', mode: 'no-cors', body: brevoData }).catch(function () {});
+    } catch (_) {}
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, signal: ctrl ? ctrl.signal : undefined,
       body: JSON.stringify({ access_key: '8f4a49cb-a910-456e-a73a-186e0ec91dfc', from_name: 'Sidevev Nettside', Navn: name, 'E-post': email, Samtykke: 'Ja – e-post om kode NEWYEAR2027 og tilbud/oppfølging (GDPR art. 6(1)(a), mfl. § 15)', lead_source: 'NEWYEAR2027 Popup', Side: location.href, Sprak: en() ? 'en' : 'nb', subject: 'Nyttårskode NEWYEAR2027 – ny e-post fra sidevev.no', replyto: email, botcheck: false }) })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && (j.success === true || j.success === 'true'); }); })

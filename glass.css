@@ -424,3 +424,22 @@ body.ny-open .ny-fab{opacity:0;pointer-events:none;transition:opacity .15s ease}
 @media print{.sv-foot{display:none!important}}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.svf-panel{background:#0d1f1a}}
 .sv-foot .foot-claim{color:var(--ink)}
+
+/* Rabatt / Discount pill: gentle attention movement for 0.7s every 9s, then completely still */
+@keyframes ny-fab-attention{
+  0%{transform:translateY(0) rotate(0deg)}
+  1.5%{transform:translateY(-3px) rotate(-2.5deg)}
+  3.2%{transform:translateY(-4px) rotate(2.5deg)}
+  5%{transform:translateY(-1px) rotate(-1.5deg)}
+  6.5%{transform:translateY(0) rotate(.5deg)}
+  7.777%,100%{transform:translateY(0) rotate(0deg)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .ny-fab:not([hidden]){animation:ny-fab-attention 9s ease-in-out infinite}
+  .ny-fab:hover,.ny-fab:focus,.ny-fab:focus-within,.ny-fab[hidden],
+  body.ny-open .ny-fab,body:has(#ny-pop:not([hidden])) .ny-fab,
+  body:has(dialog[open]) .ny-fab,html.sheet-open .ny-fab{animation:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ny-fab,.ny-fab:not([hidden]){animation:none!important}
+}
