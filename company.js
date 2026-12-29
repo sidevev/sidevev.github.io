@@ -7,7 +7,7 @@
 window.COMPANY = {
   name:    "BABOI SIKTNORGE ENK",   // legal company name, e.g. the ENK registered in Brønnøysund
   orgnr:   "938 774 188",     // organisation number
-  address: "Jessheim, Akershus",     // public location only (city and county) – never the home street address
+  address: "Ekornrudvegen 30, 2052 Jessheim, Norge",     // official registered address (shown in footer and on legal pages)
   phone:   "+47 409 66 449",
   email:   "hei@sidevev.no",
   brand:   "Sidevev",       // service / brand name
