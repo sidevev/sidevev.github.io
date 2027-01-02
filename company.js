@@ -27,7 +27,7 @@ window.COMPANY = {
   googleAdsId: "",
   googleAdsConversionLabel: "",
   googleAdsLeadMagnetLabel: "",
-  ga4Id: ""
+  ga4Id: "G-2T6H5RS92H"
 };
 
 (function () {
